@@ -1,0 +1,203 @@
+code,code2,name,continent,pop,baseline,kind,year,se,last_score,in_totals,rank
+FIN,FI,Finland,Europe,5601185,7.764,survey,2025,0.05,,1,1
+ISL,IS,Iceland,Europe,387559,7.54,survey,2025,0.05,,1,2
+DNK,DK,Denmark,Europe,5948134,7.539,survey,2025,0.05,,1,3
+CRI,CR,Costa Rica,North America,5105526,7.439,survey,2025,0.05,,1,4
+SWE,SE,Sweden,Europe,10551493,7.255,survey,2025,0.05,,1,5
+NOR,NO,Norway,Europe,5519167,7.242,survey,2025,0.05,,1,6
+NLD,NL,Netherlands,Europe,18092526,7.223,survey,2025,0.05,,1,7
+ISR,IL,Israel,Asia,9256311,7.187,survey,2025,0.05,,1,8
+LUX,LU,Luxembourg,Europe,665101,7.063,survey,2025,0.05,,1,9
+CHE,CH,Switzerland,Europe,8870564,7.018,survey,2025,0.05,,1,10
+NZL,NZ,New Zealand,Oceania,5172837,6.995,survey,2025,0.05,,1,11
+MEX,MX,Mexico,North America,129739761,6.972,survey,2025,0.05,,1,12
+IRL,IE,Ireland,Europe,5196629,6.928,survey,2025,0.05,,1,13
+BEL,BE,Belgium,Europe,11712891,6.926,survey,2025,0.05,,1,14
+AUS,AU,Australia,Oceania,26451126,6.916,survey,2025,0.05,,1,15
+XKX,XK,Kosovo,Europe,1700039,6.91,survey,2025,0.05,,1,16
+DEU,DE,Germany,Europe,84548233,6.882,survey,2025,0.05,,1,17
+SVN,SI,Slovenia,Europe,2118394,6.868,survey,2025,0.05,,1,18
+AUT,AT,Austria,Europe,9130434,6.845,survey,2025,0.05,,1,19
+CZE,CZ,Czechia,Europe,10809722,6.821,survey,2025,0.05,,1,20
+ARE,AE,United Arab Emirates,Asia,10642089,6.821,survey,2025,0.05,,1,21
+SAU,SA,Saudi Arabia,Asia,33264289,6.817,survey,2025,0.05,,1,22
+USA,US,United States,North America,343477330,6.816,survey,2025,0.05,,1,23
+POL,PL,Poland,Europe,38762847,6.768,survey,2025,0.05,,1,24
+CAN,CA,Canada,North America,39299098,6.741,survey,2025,0.05,,1,25
+TWN,TW,Taiwan,Asia,23317145,6.714,survey,2025,0.05,,1,26
+BLZ,BZ,Belize,North America,411112,6.711,survey,2025,0.05,,1,27
+LTU,LT,Lithuania,Europe,2854104,6.704,survey,2025,0.05,,1,28
+GBR,GB,United Kingdom,Europe,68682965,6.694,survey,2025,0.05,,1,29
+SRB,RS,Serbia,Europe,6773204,6.691,survey,2025,0.05,,1,30
+URY,UY,Uruguay,South America,3388083,6.635,survey,2025,0.05,,1,31
+BRA,BR,Brazil,South America,211140731,6.634,survey,2025,0.05,,1,32
+KAZ,KZ,Kazakhstan,Asia,20330109,6.633,survey,2025,0.05,,1,33
+ROU,RO,Romania,Europe,19118482,6.629,survey,2025,0.05,,1,34
+FRA,FR,France,Europe,66438828,6.586,survey,2025,0.05,,1,35
+SGP,SG,Singapore,Asia,5789092,6.585,survey,2025,0.05,,1,36
+SLV,SV,El Salvador,North America,6309629,6.578,survey,2025,0.05,,1,37
+ITA,IT,Italy,Europe,59499452,6.574,survey,2025,0.05,,1,38
+PAN,PA,Panama,North America,4458758,6.547,survey,2025,0.05,,1,39
+KWT,KW,Kuwait,Asia,4838781,6.543,survey,2025,0.05,,1,40
+ESP,ES,Spain,Europe,47911583,6.54,survey,2025,0.05,,1,41
+GTM,GT,Guatemala,North America,18124841,6.533,survey,2025,0.05,,1,42
+MLT,MT,Malta,Europe,532964,6.436,survey,2025,0.05,,1,43
+ARG,AR,Argentina,South America,45538402,6.43,survey,2025,0.05,,1,44
+VNM,VN,Vietnam,Asia,100352189,6.428,survey,2025,0.05,,1,45
+EST,EE,Estonia,Europe,1367195,6.41,survey,2025,0.05,,1,46
+BIH,BA,Bosnia and Herzegovina,Europe,3185072,6.381,survey,2025,0.05,,1,47
+LVA,LV,Latvia,Europe,1882399,6.365,survey,2025,0.05,,1,48
+JAM,JM,Jamaica,North America,2839785,6.305,survey,2025,0.05,,1,49
+CHL,CL,Chile,South America,19658833,6.302,survey,2025,0.05,,1,50
+NIC,NI,Nicaragua,North America,6823619,6.301,survey,2025,0.05,,1,51
+THA,TH,Thailand,Asia,71702436,6.296,survey,2025,0.05,,1,52
+UZB,UZ,Uzbekistan,Asia,35652311,6.283,survey,2025,0.05,,1,53
+SVK,SK,Slovakia,Europe,5518057,6.255,survey,2025,0.05,,1,54
+BHR,BH,Bahrain,Asia,1569674,6.254,survey,2025,0.05,,1,55
+PHL,PH,Philippines,Asia,114891199,6.206,survey,2025,0.05,,1,56
+PRY,PY,Paraguay,South America,6844150,6.198,survey,2025,0.05,,1,57
+OMN,OM,Oman,Asia,5049267,6.197,survey,2025,0.05,,1,58
+ECU,EC,Ecuador,South America,17980079,6.144,survey,2025,0.05,,1,59
+MNE,ME,Montenegro,Europe,633553,6.139,survey,2025,0.05,,1,60
+JPN,JP,Japan,Asia,124370947,6.13,survey,2025,0.05,,1,61
+CYP,CY,Cyprus,Europe,1344981,6.126,survey,2025,0.05,,1,62
+HND,HN,Honduras,North America,10644853,6.096,survey,2025,0.05,,1,63
+DOM,DO,Dominican Republic,North America,11331269,6.093,survey,2025,0.05,,1,64
+CHN,CN,China,Asia,1422584930,6.074,survey,2025,0.05,,1,65
+KGZ,KG,Kyrgyzstan,Asia,7073523,6.049,survey,2025,0.05,,1,66
+KOR,KR,South Korea,Asia,51748744,6.04,survey,2025,0.05,,1,67
+COL,CO,Colombia,South America,52321152,6.04,survey,2025,0.05,,1,68
+PRT,PT,Portugal,Europe,10430735,6.029,survey,2025,0.05,,1,69
+HRV,HR,Croatia,Europe,3896023,6.009,survey,2025,0.05,,1,70
+MYS,MY,Malaysia,Asia,35126295,6.005,survey,2025,0.05,,1,71
+PER,PE,Peru,South America,33845616,5.974,survey,2025,0.05,,1,72
+MUS,MU,Mauritius,Africa,1273591,5.939,survey,2025,0.05,,1,73
+HUN,HU,Hungary,Europe,9686465,5.937,survey,2025,0.05,,1,74
+MNG,MN,Mongolia,Asia,3431938,5.936,survey,2025,0.05,,1,75
+TTO,TT,Trinidad and Tobago,North America,1502938,5.905,survey,2025,0.05,,1,76
+MDA,MD,Moldova,Europe,3067072,5.851,survey,2025,0.05,,1,77
+BOL,BO,Bolivia,South America,12244161,5.835,survey,2025,0.05,,1,78
+RUS,RU,Russia,Europe,145440502,5.834,survey,2025,0.05,,1,79
+VEN,VE,Venezuela,South America,28300861,5.756,survey,2025,0.05,,1,80
+LBY,LY,Libya,Africa,7305659,5.731,survey,2025,0.05,,1,81
+MKD,MK,North Macedonia,Europe,1831800,5.719,survey,2025,0.05,,1,82
+DZA,DZ,Algeria,Africa,46164222,5.714,survey,2025,0.05,,1,83
+BGR,BG,Bulgaria,Europe,6795805,5.703,survey,2025,0.05,,1,84
+GRC,GR,Greece,Europe,10242910,5.697,survey,2025,0.05,,1,85
+ALB,AL,Albania,Europe,2811660,5.662,survey,2025,0.05,,1,86
+IDN,ID,Indonesia,Asia,281190068,5.617,survey,2025,0.05,,1,87
+TJK,TJ,Tajikistan,Asia,10389807,5.591,survey,2025,0.05,,1,88
+ARM,AM,Armenia,Asia,2943398,5.584,survey,2025,0.05,,1,89
+HKG,HK,Hong Kong,Asia,7442738,5.569,survey,2025,0.05,,1,90
+GEO,GE,Georgia,Asia,3807494,5.517,survey,2025,0.05,,1,91
+LAO,LA,Laos,Asia,7665001,5.515,survey,2025,0.05,,1,92
+MOZ,MZ,Mozambique,Africa,33635163,5.336,survey,2025,0.05,,1,93
+TUR,TR,Turkey,Asia,87270502,5.3,survey,2025,0.05,,1,94
+IRQ,IQ,Iraq,Asia,45074055,5.212,survey,2025,0.05,,1,95
+GAB,GA,Gabon,Africa,2484790,5.167,survey,2025,0.05,,1,96
+IRN,IR,Iran,Asia,90608708,5.151,survey,2025,0.05,,1,97
+CIV,CI,Cote d'Ivoire,Africa,31165653,5.148,survey,2025,0.05,,1,98
+NPL,NP,Nepal,Asia,29694614,5.147,survey,2025,0.05,,1,99
+CMR,CM,Cameroon,Africa,28372690,5.083,survey,2025,0.05,,1,100
+ZAF,ZA,South Africa,Africa,63212386,5.009,survey,2025,0.05,,1,101
+AZE,AZ,Azerbaijan,Asia,10318209,4.993,survey,2025,0.05,,1,102
+NER,NE,Niger,Africa,26159863,4.94,survey,2025,0.05,,1,103
+PAK,PK,Pakistan,Asia,247504505,4.868,survey,2025,0.05,,1,104
+TUN,TN,Tunisia,Africa,12200434,4.798,survey,2025,0.05,,1,105
+NGA,NG,Nigeria,Africa,227882949,4.788,survey,2025,0.05,,1,106
+SEN,SN,Senegal,Africa,18077573,4.787,survey,2025,0.05,,1,107
+NAM,NA,Namibia,Africa,2963102,4.781,survey,2025,0.05,,1,108
+PSE,PS,Palestine,Asia,5409201,4.694,survey,2025,0.05,,1,109
+KEN,KE,Kenya,Africa,55339007,4.674,survey,2025,0.05,,1,110
+UKR,UA,Ukraine,Europe,37732833,4.658,survey,2025,0.05,,1,111
+MAR,MA,Morocco,Africa,37712516,4.646,survey,2025,0.05,,1,112
+GIN,GN,Guinea,Africa,14405469,4.609,survey,2025,0.05,,1,113
+MLI,ML,Mali,Africa,23769130,4.588,survey,2025,0.05,,1,114
+GHA,GH,Ghana,Africa,33787916,4.554,survey,2025,0.05,,1,115
+IND,IN,India,Asia,1438069597,4.536,survey,2025,0.05,,1,116
+SOM,SO,Somalia,Africa,18358622,4.508,survey,2025,0.05,,1,117
+UGA,UG,Uganda,Africa,48656606,4.491,survey,2025,0.05,,1,118
+JOR,JO,Jordan,Asia,11439220,4.478,survey,2025,0.05,,1,119
+MRT,MR,Mauritania,Africa,5022442,4.473,survey,2025,0.05,,1,120
+KHM,KH,Cambodia,Asia,17423884,4.462,survey,2025,0.05,,1,121
+COG,CG,Congo,Africa,6182890,4.456,survey,2025,0.05,,1,122
+BFA,BF,Burkina Faso,Africa,23025777,4.455,survey,2025,0.05,,1,123
+BEN,BJ,Benin,Africa,14111035,4.393,survey,2025,0.05,,1,124
+TCD,TD,Chad,Africa,19319075,4.385,survey,2025,0.05,,1,125
+LSO,LS,Lesotho,Africa,2311476,4.375,survey,2025,0.05,,1,126
+BGD,BD,Bangladesh,Asia,171466986,4.319,survey,2025,0.05,,1,127
+GMB,GM,Gambia,Africa,2697846,4.306,survey,2025,0.05,,1,128
+MMR,MM,Myanmar,Asia,54133800,4.287,survey,2025,0.05,,1,129
+LBR,LR,Liberia,Africa,5493035,4.28,survey,2025,0.05,,1,130
+TGO,TG,Togo,Africa,8223853,4.277,survey,2025,0.05,,1,131
+MDG,MG,Madagascar,Africa,31195937,4.174,survey,2025,0.05,,1,132
+ZMB,ZM,Zambia,Africa,20723967,4.106,survey,2025,0.05,,1,133
+LKA,LK,Sri Lanka,Asia,22971615,4.013,survey,2025,0.05,,1,134
+ETH,ET,Ethiopia,Africa,128691695,3.985,survey,2025,0.05,,1,135
+COM,KM,Comoros,Africa,850390,3.925,survey,2025,0.05,,1,136
+SWZ,SZ,Eswatini,Africa,1230507,3.909,survey,2025,0.05,,1,137
+TZA,TZ,Tanzania,Africa,66617607,3.902,survey,2025,0.05,,1,138
+EGY,EG,Egypt,Africa,114535772,3.862,survey,2025,0.05,,1,139
+COD,CD,Democratic Republic of Congo,Africa,105789733,3.761,survey,2025,0.05,,1,140
+LBN,LB,Lebanon,Asia,5773494,3.723,survey,2025,0.05,,1,141
+YEM,YE,Yemen,Asia,39390800,3.532,survey,2025,0.05,,1,142
+BWA,BW,Botswana,Africa,2480242,3.464,survey,2025,0.05,,1,143
+ZWE,ZW,Zimbabwe,Africa,16340829,3.346,survey,2025,0.05,,1,144
+MWI,MW,Malawi,Africa,21104480,3.284,survey,2025,0.05,,1,145
+SLE,SL,Sierra Leone,Africa,8460523,3.251,survey,2025,0.05,,1,146
+AFG,AF,Afghanistan,Asia,41454762,1.446,survey,2025,0.05,,1,147
+AGO,AO,Angola,Africa,39040039,3.943,last_survey,2017,0.57,3.795,1,
+BLR,BY,Belarus,Europe,9082690,5.807,last_survey,2021,0.43,5.821,1,
+BTN,BT,Bhutan,Asia,796682,5.321,last_survey,2018,0.54,5.082,1,
+BDI,BI,Burundi,Africa,14390003,3.665,last_survey,2020,0.46,3.775,1,
+CAF,CF,Central African Republic,Africa,5513282,3.45,last_survey,2019,0.5,3.4759,1,
+HTI,HT,Haiti,North America,11906095,3.944,last_survey,2020,0.46,3.615,1,
+MDV,MV,Maldives,Asia,529676,5.4,last_survey,2020,0.46,5.198,1,
+PRI,PR,Puerto Rico,North America,3184835,7.348,last_survey,2015,0.59,7.039,1,
+QAT,QA,Qatar,Asia,2873401,6.613,last_survey,2018,0.54,6.374,1,
+RWA,RW,Rwanda,Africa,14569341,3.181,last_survey,2021,0.43,3.268,1,
+SSD,SS,South Sudan,Africa,12188788,2.79,last_survey,2019,0.5,2.8166,1,
+SDN,SD,Sudan,Africa,51662147,4.287,last_survey,2017,0.8,4.139,1,
+SUR,SR,Suriname,South America,639850,6.165,last_survey,2015,0.59,6.269,1,
+SYR,SY,Syria,Asia,25731836,3.701,last_survey,2018,0.8,3.462,1,
+TKM,TM,Turkmenistan,Asia,7618847,5.695,last_survey,2021,0.43,5.474,1,
+CUB,CU,Cuba,North America,10937203,5.727,last_survey,2011,0.8,5.418,1,
+GUY,GY,Guyana,South America,835986,5.889,last_survey,2011,0.8,5.993,1,
+DJI,DJ,Djibouti,Africa,1184076,4.641,last_survey,2014,0.8,4.369,1,
+FJI,FJ,Fiji,Oceania,933154,5.875,estimate,,0.63,,1,
+ESH,EH,W. Sahara,Africa,0,4.695,estimate,,1.0,,0,
+PNG,PG,Papua New Guinea,Oceania,10762817,5.248,estimate,,0.63,,1,
+BHS,BS,Bahamas,North America,403033,6.796,estimate,,0.63,,1,
+GRL,GL,Greenland,North America,56831,7.333,estimate,,0.63,,1,
+TLS,TL,Timor-Leste,Asia,1418517,5.004,estimate,,0.63,,1,
+GNB,GW,Guinea-Bissau,Africa,2249515,4.051,estimate,,0.63,,1,
+GNQ,GQ,Eq. Guinea,Africa,1938431,4.901,estimate,,0.63,,1,
+VUT,VU,Vanuatu,Oceania,335169,5.312,estimate,,0.63,,1,
+PRK,KP,North Korea,Asia,26571036,5.079,estimate,,1.0,,0,
+NCL,NC,New Caledonia,Oceania,295333,6.347,estimate,,0.68,,1,
+SLB,SB,Solomon Is.,Oceania,838645,5.062,estimate,,0.63,,1,
+BRN,BN,Brunei,Asia,466330,6.411,estimate,,0.63,,1,
+ERI,ER,Eritrea,Africa,3607003,4.635,estimate,,1.0,,0,
+AND,AD,Andorra,Europe,82904,6.672,estimate,,0.63,,1,
+MCO,MC,Monaco,Europe,38341,6.984,estimate,,0.68,,1,
+LIE,LI,Liechtenstein,Europe,41057,6.915,estimate,,0.68,,1,
+SMR,SM,San Marino,Europe,34109,6.803,estimate,,0.63,,1,
+TON,TO,Tonga,Oceania,103742,5.715,estimate,,0.63,,1,
+WSM,WS,Samoa,Oceania,219306,5.716,estimate,,0.63,,1,
+KIR,KI,Kiribati,Oceania,136488,5.247,estimate,,0.63,,1,
+TUV,TV,Tuvalu,Oceania,9492,5.494,estimate,,0.63,,1,
+NRU,NR,Nauru,Oceania,12025,5.757,estimate,,0.63,,1,
+PLW,PW,Palau,Oceania,17663,6.255,estimate,,0.63,,1,
+MHL,MH,Marshall Islands,Oceania,36282,5.581,estimate,,0.63,,1,
+FSM,FM,Micronesia,Oceania,113683,5.318,estimate,,0.63,,1,
+KNA,KN,Saint Kitts and Nevis,North America,46922,6.238,estimate,,0.63,,1,
+LCA,LC,Saint Lucia,North America,180149,6.098,estimate,,0.63,,1,
+VCT,VC,Saint Vincent and the Grenadines,North America,99924,5.958,estimate,,0.63,,1,
+GRD,GD,Grenada,North America,117303,5.979,estimate,,0.63,,1,
+DMA,DM,Dominica,North America,65871,5.976,estimate,,0.63,,1,
+ATG,AG,Antigua and Barbuda,North America,94209,6.245,estimate,,0.63,,1,
+BRB,BB,Barbados,North America,282623,6.156,estimate,,0.63,,1,
+CPV,CV,Cape Verde,Africa,527326,5.043,estimate,,0.63,,1,
+STP,ST,São Tomé and Príncipe,Africa,240254,4.67,estimate,,0.63,,1,
+SYC,SC,Seychelles,Africa,122730,5.737,estimate,,0.63,,1,
+MAC,MO,Macau,Asia,685900,6.791,estimate,,0.63,,1,
