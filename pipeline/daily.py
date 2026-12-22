@@ -3,8 +3,8 @@
 today = starting score (yearly Gallup survey, or estimate)  +  today's effects
 
 Effects (each capped, all small: life evaluations move slowly):
-  news       How positive or negative the country's own news is today, compared
-             with its last 90 days (GDELT, 65 languages, updated every 15 minutes).
+  news       How positive or negative the news about events in the country was in the last
+             24 hours, compared with its own last weeks (GDELT, 66 languages).
   disasters  Earthquakes, floods, cyclones, volcanoes, droughts and wildfires with
              orange or red alerts in the last 3 weeks (GDACS, UN + European Commission).
   outbreak   Disease outbreak reported by the WHO in the last 30 days.
@@ -25,7 +25,8 @@ Run:  python daily.py            (live, needs internet)
       python daily.py --offline  (no network: starting scores only, for the app's built-in copy)
 """
 import datetime as dt
-import csv, json, math, os, re, sys, time, unicodedata
+import csv, io, json, math, os, re, sys, unicodedata, zipfile
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error, urllib.request, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +61,11 @@ def get(url, timeout=60):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
+
+
+def get_bytes(url, timeout=30):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
 
 
 def get_json(url, timeout=60):
@@ -108,74 +114,88 @@ def load_codes(base):
 
 
 # ---------------------------------------------------------------- signals
-def gdelt_name(name):
-    special = {"United States": "unitedstates", "United Kingdom": "unitedkingdom", "South Korea": "southkorea",
-               "North Korea": "northkorea", "Democratic Republic of Congo": "democraticrepublicofthecongo",
-               "Congo": "republicofthecongo", "Cote d'Ivoire": "ivorycoast", "Czechia": "czechrepublic",
-               "Bosnia and Herzegovina": "bosniaandherzegovina", "Palestine": "westbank", "Eswatini": "swaziland"}
-    return special.get(name, norm(name))
+# GDELT marks places with old US government (FIPS) codes: 2 letters, then our 3-letter code.
+FIPS = {x[:2]: x[2:] for x in (
+    "ACATG AEARE AFAFG AGDZA AJAZE ALALB AMARM ANAND AOAGO ARARG ASAUS AUAUT BABHR BBBRB BCBWA BEBEL BFBHS BGBGD BHBLZ "
+    "BKBIH BLBOL BMMMR BNBEN BOBLR BPSLB BRBRA BTBTN BUBGR BXBRN BYBDI CACAN CBKHM CDTCD CELKA CFCOG CGCOD CHCHN CICHL "
+    "CMCMR CNCOM COCOL CSCRI CTCAF CUCUB CVCPV CYCYP DADNK DJDJI DODMA DRDOM ECECU EGEGY EIIRL EKGNQ ENEST ERERI ESSLV "
+    "ETETH EZCZE FIFIN FJFJI FMFSM FRFRA GAGMB GBGAB GGGEO GHGHA GJGRD GLGRL GMDEU GRGRC GTGTM GVGIN GYGUY GZPSE HAHTI "
+    "HKHKG HOHND HRHRV HUHUN ICISL IDIDN ININD IRIRN ISISR ITITA IVCIV IZIRQ JAJPN JMJAM JOJOR KEKEN KGKGZ KNPRK KRKIR "
+    "KSKOR KUKWT KVXKX KZKAZ LALAO LELBN LGLVA LHLTU LILBR LOSVK LSLIE LTLSO LULUX LYLBY MAMDG MCMAC MDMDA MGMNG MIMWI "
+    "MJMNE MKMKD MLMLI MNMCO MOMAR MPMUS MRMRT MTMLT MUOMN MVMDV MXMEX MYMYS MZMOZ NCNCL NGNER NHVUT NINGA NLNLD NONOR "
+    "NPNPL NRNRU NSSUR NUNIC NZNZL ODSSD PAPRY PEPER PKPAK PLPOL PMPAN POPRT PPPNG PSPLW PUGNB QAQAT RBSRB RISRB RMMHL "
+    "ROROU RPPHL RQPRI RSRUS RWRWA SASAU SCKNA SESYC SFZAF SGSEN SISVN SLSLE SMSMR SNSGP SOSOM SPESP STLCA SUSDN SWSWE "
+    "SYSYR SZCHE TDTTO THTHA TITJK TNTON TOTGO TPSTP TSTUN TTTLS TUTUR TVTUV TWTWN TXTKM TZTZA UGUGA UKGBR UPUKR USUSA "
+    "UVBFA UYURY UZUZB VCVCT VEVEN VMVNM WANAM WEPSE WIESH WSWSM WZSWZ YISRB YMYEM ZAZMB ZIZWE ").split()}
+NEWS_URL = "http://data.gdeltproject.org/gdeltv2/"
 
 
-def tone_z(query):
-    """Today's news tone against its last 3 months, in standard deviations."""
-    q = urllib.parse.urlencode({"query": query, "mode": "timelinetone", "timespan": "3months", "format": "json"})
-    for attempt in (1, 2):
+def read_news(stamp):
+    """One 15-minute GDELT file -> {country: {article address: tone}}. Missing files are normal: skipped."""
+    out = {}
+    for kind in ("export", "translation.export"):       # English, and 65 other languages
         try:
-            j = get_json("https://api.gdeltproject.org/api/v2/doc/doc?" + q, timeout=40)
-            break
-        except Exception:            # busy or rate limited: wait once, then give up
-            if attempt == 2:
-                raise
-            time.sleep(20)
-    pts = [float(d["value"]) for d in j["timeline"][0]["data"]]
-    if len(pts) < 30:
-        raise ValueError("too few days")
-    # Today is still being written, so yesterday counts for a third.
-    now, past = (2 * pts[-1] + pts[-2]) / 3, pts[:-1]
-    m = sum(past) / len(past)
-    sd = math.sqrt(sum((x - m) ** 2 for x in past) / (len(past) - 1)) or 1
-    return (now - m) / sd
+            z = zipfile.ZipFile(io.BytesIO(get_bytes(f"{NEWS_URL}{stamp}.{kind}.CSV.zip")))
+            lines = z.read(z.namelist()[0]).decode("utf-8", "replace").splitlines()
+        except Exception:
+            continue
+        for line in lines:
+            f = line.split("\t")
+            c = FIPS.get(f[53]) if len(f) > 60 else None     # 53 = where it happened, 34 = tone, 60 = article
+            if c:
+                try:
+                    out.setdefault(c, {})[f[60]] = float(f[34])
+                except ValueError:
+                    pass
+    return out
 
 
-def news_effects(countries):
-    """One GDELT request per country, 6 s apart (GDELT allows 1 per 5 s).
+def news_tone(stamps):
+    """Average tone per country over many files, each article counted once -> {country: [articles, tone]}."""
+    all_, files = {}, 0
+    with ThreadPoolExecutor(16) as pool:
+        for part in pool.map(read_news, stamps):
+            files += bool(part)
+            for c, arts in part.items():
+                all_.setdefault(c, {}).update(arts)
+    return {c: [len(a), round(sum(a.values()) / len(a), 3)] for c, a in all_.items()}, files
 
-    First the country's own newspapers and sites. Small countries often have too few of them:
-    then the world's news *about* the country is used instead, at half weight.
+
+def news_effects(countries, now):
+    """News about each country in the last 24 hours, compared with its own last weeks.
+
+    Uses GDELT's raw files (no limit on requests). Daily averages are kept in docs/archive/tone.json,
+    so only the first run has to read a month of history.
     """
-    out, ok, fail, gave_up = {}, 0, 0, 0
-    for i, (c, v) in enumerate(countries.items()):
-        name = v["name"].replace('"', "")
-        tries = [(f"sourcecountry:{gdelt_name(v['name'])}", 1.0, None), (f'"{name}"', 0.5, "about")]
-        done = False
-        for query, weight, src in tries:
-            try:
-                z = tone_z(query)
-            except Exception as e:
-                last = e
-                time.sleep(6)
-                continue
-            eff = max(-WEIGHTS["news_cap"], min(WEIGHTS["news_cap"], WEIGHTS["news_per_sd"] * z * weight))
-            row = {"t": "news", "v": round(eff, 3), "z": round(z, 2)}
-            if src:
-                row["src"] = src
-            out[c] = [row]
-            done = True
-            time.sleep(6)
-            break
-        if done:
-            ok, gave_up = ok + 1, 0
-        else:
-            fail, gave_up = fail + 1, gave_up + 1
-            if fail <= 5:
-                log("news failed", c, type(last).__name__, str(last)[:80])
-            if gave_up >= 12:            # the service is down: do not wait an hour for nothing
-                log("news: service not answering, stopping")
-                break
-        if i % 25 == 0:
-            log(f"news {i}/{len(countries)} ok={ok} fail={fail}")
-    status = "ok" if ok >= 0.8 * len(countries) else ("failed" if ok == 0 else "partial")
-    return out, status
+    path = os.path.join(DOCS, "archive", "tone.json")
+    past = json.load(open(path)) if os.path.exists(path) else {}
+    now = now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=1)
+    for back in range(30, 0, -1):                           # fill in any missing finished day
+        day = (now - dt.timedelta(days=back)).date().isoformat()
+        if day not in past:
+            tone, files = news_tone([f"{day.replace('-', '')}{h:02d}0000" for h in range(0, 24, 2)])
+            if files >= 4:
+                past[day] = tone
+    past = {d: past[d] for d in sorted(past)[-90:]}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(past, open(path, "w"), separators=(",", ":"))
+
+    today, files = news_tone([(now - dt.timedelta(minutes=30 * i)).strftime("%Y%m%d%H%M%S") for i in range(48)])
+    log(f"news: {files} files today, {len(past)} days of history")
+    if files < 12 or len(past) < 14:
+        return {}, "failed"
+    out = {}
+    for c in countries:
+        n, tone = today.get(c, (0, 0))
+        old = [d[c][1] for d in past.values() if c in d and d[c][0] >= 3]
+        if n < 5 or len(old) < 10:                          # too little news to say anything
+            continue
+        m = sum(old) / len(old)
+        sd = max(0.3, math.sqrt(sum((x - m) ** 2 for x in old) / (len(old) - 1)))
+        z = (tone - m) / sd * n / (n + 8)                   # few articles: trust it less
+        eff = max(-WEIGHTS["news_cap"], min(WEIGHTS["news_cap"], WEIGHTS["news_per_sd"] * z))
+        out[c] = [{"t": "news", "v": round(eff, 3), "z": round(z, 2), "n": n}]
+    return out, "ok" if len(out) >= 0.75 * len(countries) else "partial"
 
 
 def outbreak_effects(today, names):
@@ -400,7 +420,7 @@ def main(offline=False):
         ("outbreaks", lambda: (outbreak_effects(today, names), "ok")),
         ("holidays", lambda: holiday_effects(today, a2)),
         ("currency", lambda: currency_effects(today, a2)),
-        ("news", lambda: news_effects(base)),
+        ("news", lambda: news_effects(base, dt.datetime.now(dt.timezone.utc))),
     ]
     for name, fn in steps:
         try:
